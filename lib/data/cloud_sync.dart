@@ -8,8 +8,8 @@ import 'local_store.dart';
 /// Optional email sign-in so phone, tablet and computer share one journal.
 ///
 /// Uses the same Supabase `docs` table as 30 Before 30 (row level security
-/// keeps every person to their own rows); STRONGER's rows use collection
-/// names starting with `stronger.`. Switched on by building with
+/// keeps every person to their own rows); ALTRA's rows use collection
+/// names starting with `altra.`. Switched on by building with
 /// `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_KEY=...`.
 /// Without them the app works fully on this device only.
 class CloudSync {
@@ -20,7 +20,7 @@ class CloudSync {
   static bool get configured => url.isNotEmpty && key.isNotEmpty;
 
   static const _table = 'docs';
-  static const _prefix = 'stronger.';
+  static const _prefix = 'altra.';
   static const _healthFields = ['mode', 'energyAfter', 'discomfort', 'symptoms'];
 
   final LocalStore store;

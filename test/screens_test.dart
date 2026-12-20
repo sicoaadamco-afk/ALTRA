@@ -47,7 +47,7 @@ void main() {
   setUpAll(_loadFonts);
   testWidgets('new user lands on onboarding', (tester) async {
     await _pumpApp(tester, onboarded: false);
-    expect(find.textContaining('STRONGER'), findsWidgets);
+    expect(find.textContaining('ALTRA'), findsWidgets);
   });
 
   for (final size in const [Size(360, 740), Size(400, 860), Size(1280, 900)]) {

@@ -68,6 +68,6 @@ class EquipmentGuide {
   ];
 
   static const gymNote =
-      'You do not need a gym membership. Everything in STRONGER can be done at home with a mat and a few household items. '
+      'You do not need a gym membership. Everything in ALTRA can be done at home with a mat and a few household items. '
       'When you start Muay Thai classes, the gym usually lends gloves and pads for beginners. Ask before buying.';
 }

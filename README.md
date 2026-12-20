@@ -1,4 +1,4 @@
-# STRONGER
+# ALTRA
 
 **Stronger every week. Smarter every workout. No need to rush the process.**
 
@@ -24,11 +24,11 @@ Prepare → Fuel → Hydrate → Warm up → Train → Cool down → Recover →
 - **Progress Tracker**: consistency, readiness, energy and effort charts, fitness tests (push-ups, resistance, guard hold, shadowboxing, walking, balance, mobility), weekly summaries, history, notes, milestones. Rest days count; no guilt streaks.
 - **Settings**: reminders, privacy (discreet wording, keep health details on the device, delete health details), JSON backup and restore, CSV export, dark mode.
 
-STRONGER is an educational fitness app, not a medical device, and does not replace advice from a doctor or a qualified coach.
+ALTRA is an educational fitness app, not a medical device, and does not replace advice from a doctor or a qualified coach.
 
 ## Data and sign-in
 
-Everything is saved in the browser (local storage) and works offline after the first load. Optional email sign-in (Supabase magic link) syncs between devices using the same `docs` table as 30 Before 30, with collections named `stronger.*`. With "Sync health details" off, readiness and symptom details never leave the device. See [docs/SUPABASE.md](docs/SUPABASE.md).
+Everything is saved in the browser (local storage) and works offline after the first load. Optional email sign-in (Supabase magic link) syncs between devices using the same `docs` table as 30 Before 30, with collections named `altra.*`. With "Sync health details" off, readiness and symptom details never leave the device. See [docs/SUPABASE.md](docs/SUPABASE.md).
 
 ## Develop
 

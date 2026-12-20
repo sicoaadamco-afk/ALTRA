@@ -493,7 +493,7 @@ class _PhaseCard extends StatelessWidget {
           if (info.n == 4 && check.ready) ...[
             const Gap(12),
             const InfoNote(
-              'You have built a great base. Next step: try a beginner Muay Thai class with a qualified coach, and keep 1–2 STRONGER strength sessions a week.',
+              'You have built a great base. Next step: try a beginner Muay Thai class with a qualified coach, and keep 1–2 ALTRA strength sessions a week.',
               icon: Icons.sports_mma_outlined,
             ),
           ],

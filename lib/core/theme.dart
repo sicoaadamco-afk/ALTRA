@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// STRONGER palette: muted sage, warm beige, charcoal, soft terracotta, off-white.
+/// ALTRA palette: muted sage, warm beige, charcoal, soft terracotta, off-white.
 class Palette {
   Palette._();
 

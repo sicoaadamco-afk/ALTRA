@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LocalStore {
   LocalStore(this._prefs);
 
-  static const _prefix = 'stronger.v1.';
+  static const _prefix = 'altra.v1.';
   static const collections = [
     'profile',
     'settings',
@@ -105,7 +105,7 @@ class LocalStore {
 
   /// Everything, for export / backup.
   Map<String, Object?> exportAll() => {
-    'app': 'STRONGER',
+    'app': 'ALTRA',
     'version': 1,
     'exportedAt': DateTime.now().toIso8601String(),
     'data': {for (final c in collections) c: all(c)},
@@ -114,8 +114,8 @@ class LocalStore {
   /// Restores a backup made by [exportAll]. Existing data is replaced.
   Future<void> importAll(Map<String, Object?> backup) async {
     final data = backup['data'];
-    if (backup['app'] != 'STRONGER' || data is! Map) {
-      throw const FormatException('This file is not a STRONGER backup.');
+    if (backup['app'] != 'ALTRA' || data is! Map) {
+      throw const FormatException('This file is not an ALTRA backup.');
     }
     for (final c in collections) {
       final list = data[c];

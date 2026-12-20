@@ -5,7 +5,7 @@ class Safety {
   static const disclaimerTitle = 'Not medical advice';
 
   static const disclaimer =
-      'STRONGER is a personal fitness and education app. It is not a medical device and does not diagnose, treat or cure any '
+      'ALTRA is a personal fitness and education app. It is not a medical device and does not diagnose, treat or cure any '
       'condition, including endometriosis. It does not replace advice from your doctor, gynaecologist, physiotherapist or a '
       'registered nutritionist-dietitian. Check with a healthcare professional before starting a new exercise program, '
       'especially if you have pain, a medical condition, or symptoms that are changing.';
@@ -40,7 +40,7 @@ class Safety {
       'be training days, and some days will be rest days. Both are part of progress.';
 
   static const cycleNote =
-      'STRONGER never assumes that your menstrual cycle predicts how you feel. Your daily check-in is what guides the plan.';
+      'ALTRA never assumes that your menstrual cycle predicts how you feel. Your daily check-in is what guides the plan.';
 
   static const coach =
       'These lessons prepare your body and teach basic positions. They are not a substitute for a qualified Muay Thai coach. '
@@ -51,6 +51,6 @@ class Safety {
     ('3–4', 'Comfortable', 'Breathing a bit harder; you can talk easily.'),
     ('5–6', 'Moderate', 'You can talk in short sentences. Most beginner work lives at 3–5.'),
     ('7–8', 'Hard', 'Only a few words at a time. Not needed in the early phases.'),
-    ('9–10', 'Maximum', 'All-out. Never the goal in STRONGER.'),
+    ('9–10', 'Maximum', 'All-out. Never the goal in ALTRA.'),
   ];
 }

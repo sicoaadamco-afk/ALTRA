@@ -73,15 +73,15 @@ void exportCsv(BuildContext context, AppData d) {
   ];
   final stamp = dayKey(DateTime.now());
   final ok =
-      PlatformHelper.download('stronger-workouts-$stamp.csv', _csv(rows), 'text/csv') &&
-      PlatformHelper.download('stronger-hydration-$stamp.csv', _csv(water), 'text/csv');
+      PlatformHelper.download('altra-workouts-$stamp.csv', _csv(rows), 'text/csv') &&
+      PlatformHelper.download('altra-hydration-$stamp.csv', _csv(water), 'text/csv');
   toast(context, ok ? 'Downloaded workouts and hydration CSV files.' : 'Downloads only work in the web app.');
 }
 
 /// Everything (profile, plan, logs, notes) as one JSON backup.
 void exportJson(BuildContext context) {
   final text = const JsonEncoder.withIndent('  ').convert(context.read<AppCubit>().exportAll());
-  final ok = PlatformHelper.download('stronger-backup-${dayKey(DateTime.now())}.json', text, 'application/json');
+  final ok = PlatformHelper.download('altra-backup-${dayKey(DateTime.now())}.json', text, 'application/json');
   toast(context, ok ? 'Backup downloaded.' : 'Downloads only work in the web app.');
 }
 
@@ -94,6 +94,6 @@ Future<void> importJson(BuildContext context) async {
     await cubit.importAll(jsonDecode(text) as Map<String, Object?>);
     if (context.mounted) toast(context, 'Backup restored.');
   } catch (e) {
-    if (context.mounted) toast(context, 'That file could not be read as a STRONGER backup.');
+    if (context.mounted) toast(context, 'That file could not be read as an ALTRA backup.');
   }
 }

@@ -8,7 +8,7 @@ import '../logic/schedule.dart';
 import '../state/app_cubit.dart';
 import 'platform/platform.dart';
 
-/// Gentle reminders while STRONGER is open in a browser tab. A website
+/// Gentle reminders while ALTRA is open in a browser tab. A website
 /// cannot wake a closed browser, so these are in-app (plus a browser
 /// notification when the tab is in the background and permission is given).
 class Reminders {

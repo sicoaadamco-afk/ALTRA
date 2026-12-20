@@ -283,7 +283,7 @@ class _Overview extends StatelessWidget {
         MilestoneRow(milestones: milestones(d)),
         const Gap(12),
         Text(
-          'Progress here is about strength, stamina, movement and consistency. Body weight is never a measure of success in STRONGER.',
+          'Progress here is about strength, stamina, movement and consistency. Body weight is never a measure of success in ALTRA.',
           style: t.bodySmall,
           textAlign: TextAlign.center,
         ),

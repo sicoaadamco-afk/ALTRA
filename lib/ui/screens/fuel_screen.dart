@@ -685,7 +685,7 @@ class _LearnTab extends StatelessWidget {
               Text('Eat to train, not to restrict', style: t.titleLarge),
               const Gap(6),
               const Text(
-                'STRONGER is about energy, muscle and recovery, not weight loss. There is no calorie deficit here. Regular meals with protein, carbs, colourful vegetables and water support your training.',
+                'ALTRA is about energy, muscle and recovery, not weight loss. There is no calorie deficit here. Regular meals with protein, carbs, colourful vegetables and water support your training.',
               ),
             ],
           ),

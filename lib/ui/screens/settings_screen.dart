@@ -94,7 +94,7 @@ class SettingsScreen extends StatelessWidget {
               const Gap(20),
               const SectionTitle(
                 'Reminders',
-                subtitle: 'Gentle nudges, never guilt. They appear while STRONGER is open in a tab.',
+                subtitle: 'Gentle nudges, never guilt. They appear while ALTRA is open in a tab.',
               ),
               _Group(
                 children: [
@@ -210,7 +210,7 @@ class SettingsScreen extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.track_changes_outlined),
                     title: const Text('Personal daily target (optional)'),
-                    subtitle: const Text('Needs differ from person to person, so STRONGER never sets one for you.'),
+                    subtitle: const Text('Needs differ from person to person, so ALTRA never sets one for you.'),
                     trailing: DropdownButton<int?>(
                       value: s.waterGoalMl,
                       underline: const SizedBox(),
@@ -295,7 +295,7 @@ class SettingsScreen extends StatelessWidget {
                       final ok = await confirm(
                         context,
                         'Restore a backup?',
-                        'Everything currently in STRONGER will be replaced by the backup file you choose.',
+                        'Everything currently in ALTRA will be replaced by the backup file you choose.',
                         yes: 'Choose file',
                       );
                       if (ok && context.mounted) await importJson(context);
@@ -322,7 +322,7 @@ class SettingsScreen extends StatelessWidget {
                       final ok = await confirm(
                         context,
                         'Erase everything?',
-                        'All STRONGER data on this device will be deleted and you will start from onboarding. Download a backup first if you might want it.',
+                        'All ALTRA data on this device will be deleted and you will start from onboarding. Download a backup first if you might want it.',
                         yes: 'Erase',
                         danger: true,
                       );
@@ -365,7 +365,7 @@ class SettingsScreen extends StatelessWidget {
               const Gap(24),
               Center(
                 child: Text(
-                  'STRONGER\nStronger every week. Smarter every workout.\nNo need to rush the process.',
+                  'ALTRA\nStronger every week. Smarter every workout.\nNo need to rush the process.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -442,7 +442,7 @@ class _AccountCardState extends State<_AccountCard> {
     });
     try {
       await sync.sendSignIn(address);
-      setState(() => _message = 'Check your inbox for a sign-in link from STRONGER. Open it on this device.');
+      setState(() => _message = 'Check your inbox for a sign-in link from ALTRA. Open it on this device.');
     } catch (e) {
       setState(() => _message = 'Could not send the link right now. Check your connection and try again.');
     } finally {
@@ -469,7 +469,7 @@ class _AccountCardState extends State<_AccountCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Use STRONGER on your phone and computer', style: Theme.of(context).textTheme.titleSmall),
+                Text('Use ALTRA on your phone and computer', style: Theme.of(context).textTheme.titleSmall),
                 const Gap(4),
                 const Text(
                   'Sign in with your email to keep a private copy in the cloud. No password: we send you a link. '

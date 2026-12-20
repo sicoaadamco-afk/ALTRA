@@ -100,7 +100,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           children: [
             const Gap(12),
             Text(
-              'STRONGER',
+              'ALTRA',
               style: t.displaySmall?.copyWith(fontFamily: 'NunitoSans', fontWeight: FontWeight.w900, letterSpacing: 6),
             ),
             Text(
@@ -146,7 +146,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               value: _p.disclaimerAccepted,
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
-              title: const Text('I understand STRONGER is educational and not medical advice.'),
+              title: const Text('I understand ALTRA is educational and not medical advice.'),
               onChanged: (v) => _set(_p.copyWith(disclaimerAccepted: v ?? false)),
             ),
           ],

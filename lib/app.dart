@@ -48,7 +48,7 @@ class _StrongerAppState extends State<StrongerApp> {
   Widget build(BuildContext context) => BlocSelector<AppCubit, AppData, bool>(
     selector: (d) => d.settings.dark,
     builder: (context, dark) => MaterialApp.router(
-      title: 'STRONGER',
+      title: 'ALTRA',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: messengerKey,
       theme: AppTheme.light(),
@@ -179,7 +179,7 @@ class AppShell extends StatelessWidget {
               leading: Padding(
                 padding: const EdgeInsets.fromLTRB(8, 18, 8, 18),
                 child: Text(
-                  'STRONGER',
+                  'ALTRA',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(letterSpacing: 3, fontWeight: FontWeight.w900),
                 ),
               ),

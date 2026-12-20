@@ -1,10 +1,10 @@
 # Optional: sign-in and sync
 
-STRONGER works fully without this: everything is saved in the browser on each device.
+ALTRA works fully without this: everything is saved in the browser on each device.
 With it, you sign in with your email (no password) and your phone and computer share one copy.
 
-STRONGER reuses the Supabase project and `docs` table already set up for 30 Before 30
-(rows are stored with collection names starting `stronger.`, and row level security keeps
+ALTRA reuses the Supabase project and `docs` table already set up for 30 Before 30
+(rows are stored with collection names starting `altra.`, and row level security keeps
 each person to their own rows), so there is no new table to create.
 
 ## One thing to add
@@ -12,7 +12,7 @@ each person to their own rows), so there is no new table to create.
 In Supabase: **Authentication > URL Configuration > Redirect URLs**, add
 
 ```
-https://sicoaadamco-afk.github.io/stronger/
+https://sicoaadamco-afk.github.io/ALTRA/
 ```
 
 Keep the 30 Before 30 address there too. Without this step, the sign-in email link

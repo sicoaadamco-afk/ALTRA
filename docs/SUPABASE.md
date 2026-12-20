@@ -1,22 +1,23 @@
 # Optional: sign-in and sync
 
 ALTRA works fully without this: everything is saved in the browser on each device.
-With it, you sign in with your email (no password) and your phone and computer share one copy.
+With it, you sign in with your email and a password, and your phone, tablet and computer share one copy.
+The same account works for 30 Before 30. (Magic links are not used: they break when opened inside a mail app's built-in browser.)
 
 ALTRA reuses the Supabase project and `docs` table already set up for 30 Before 30
-(rows are stored with collection names starting `altra.`, and row level security keeps
+(rows are stored with collection names starting `altra/`; 30 Before 30 uses `t30/`; and row level security keeps
 each person to their own rows), so there is no new table to create.
 
 ## One thing to add
 
-In Supabase: **Authentication > URL Configuration > Redirect URLs**, add
+In Supabase: **Authentication > URL Configuration > Redirect URLs**, list both apps (these are used by the email-confirmation link when creating an account):
 
 ```
+https://sicoaadamco-afk.github.io/30-before-30/
 https://sicoaadamco-afk.github.io/ALTRA/
 ```
 
-Keep the 30 Before 30 address there too. Without this step, the sign-in email link
-opens the wrong site.
+Leave **Site URL** as the 30 Before 30 address, or either one; both are listed above.
 
 ## Health details
 

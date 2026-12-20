@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
 import '../../content/safety.dart';
 import '../../core/platform/platform.dart';
@@ -92,10 +93,7 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
               const Gap(20),
-              const SectionTitle(
-                'Reminders',
-                subtitle: 'Gentle nudges, never guilt. They appear while ALTRA is open in a tab.',
-              ),
+              const SectionTitle('Reminders', subtitle: 'Gentle nudges, never guilt. They appear while ALTRA is open in a tab.'),
               _Group(
                 children: [
                   SwitchListTile(
@@ -421,19 +419,28 @@ class _AccountCard extends StatefulWidget {
 
 class _AccountCardState extends State<_AccountCard> {
   final _email = TextEditingController();
+  final _password = TextEditingController();
   bool _busy = false;
+  bool _create = false;
+  bool _show = false;
   String? _message;
 
   @override
   void dispose() {
     _email.dispose();
+    _password.dispose();
     super.dispose();
   }
 
-  Future<void> _send(CloudSync sync) async {
+  Future<void> _submit(CloudSync sync) async {
     final address = _email.text.trim();
+    final password = _password.text;
     if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(address)) {
       setState(() => _message = 'Please enter a valid email address.');
+      return;
+    }
+    if (password.length < 6) {
+      setState(() => _message = 'Passwords need at least 6 characters.');
       return;
     }
     setState(() {
@@ -441,10 +448,32 @@ class _AccountCardState extends State<_AccountCard> {
       _message = null;
     });
     try {
-      await sync.sendSignIn(address);
-      setState(() => _message = 'Check your inbox for a sign-in link from ALTRA. Open it on this device.');
+      if (_create) {
+        final signedIn = await sync.signUp(address, password);
+        if (!signedIn && mounted) {
+          setState(() {
+            _create = false;
+            _message =
+                'Account created. Check your inbox and confirm your email, then come back here and sign in with your password.';
+          });
+        }
+      } else {
+        await sync.signIn(address, password);
+      }
+      _password.clear();
+    } on AuthException catch (e) {
+      final m = e.message.toLowerCase();
+      setState(
+        () => _message = m.contains('invalid login')
+            ? 'That email and password don\'t match. New here? Choose "Create account".'
+            : m.contains('not confirmed')
+            ? 'Please confirm your email first: open the link we sent, then sign in here.'
+            : m.contains('already registered')
+            ? 'This email already has an account. Sign in instead.'
+            : e.message,
+      );
     } catch (e) {
-      setState(() => _message = 'Could not send the link right now. Check your connection and try again.');
+      setState(() => _message = 'Could not reach the sync service. Check your connection and try again.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -466,30 +495,66 @@ class _AccountCardState extends State<_AccountCard> {
       builder: (context, email, _) {
         if (email == null) {
           return Tile(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text('Use ALTRA on your phone and computer', style: Theme.of(context).textTheme.titleSmall),
-                const Gap(4),
-                const Text(
-                  'Sign in with your email to keep a private copy in the cloud. No password: we send you a link. '
-                  'Without signing in, everything stays on this device only.',
-                ),
-                const Gap(12),
-                TextField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  autofillHints: const [AutofillHints.email],
-                  decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.mail_outline)),
-                  onSubmitted: (_) => _send(sync),
-                ),
-                const Gap(12),
-                FilledButton(
-                  onPressed: _busy ? null : () => _send(sync),
-                  child: Text(_busy ? 'Sending…' : 'Email me a sign-in link'),
-                ),
-                if (_message != null) ...[const Gap(8), Text(_message!)],
-              ],
+            child: AutofillGroup(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('Use ALTRA on your phone, tablet and computer', style: Theme.of(context).textTheme.titleSmall),
+                  const Gap(4),
+                  const Text(
+                    'Sign in to keep a private copy in the cloud. You can use the same account as 30 Before 30. '
+                    'Without signing in, everything stays on this device only.',
+                  ),
+                  const Gap(12),
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: false, label: Text('Sign in')),
+                      ButtonSegment(value: true, label: Text('Create account')),
+                    ],
+                    selected: {_create},
+                    onSelectionChanged: (v) => setState(() {
+                      _create = v.first;
+                      _message = null;
+                    }),
+                  ),
+                  const Gap(12),
+                  TextField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.mail_outline)),
+                  ),
+                  const Gap(12),
+                  TextField(
+                    controller: _password,
+                    obscureText: !_show,
+                    autofillHints: [_create ? AutofillHints.newPassword : AutofillHints.password],
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      helperText: _create ? 'At least 6 characters' : null,
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      suffixIcon: IconButton(
+                        tooltip: _show ? 'Hide password' : 'Show password',
+                        icon: Icon(_show ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                        onPressed: () => setState(() => _show = !_show),
+                      ),
+                    ),
+                    onSubmitted: (_) => _submit(sync),
+                  ),
+                  const Gap(12),
+                  FilledButton(
+                    onPressed: _busy ? null : () => _submit(sync),
+                    child: Text(
+                      _busy
+                          ? 'Please wait…'
+                          : _create
+                          ? 'Create account'
+                          : 'Sign in',
+                    ),
+                  ),
+                  if (_message != null) ...[const Gap(8), Text(_message!)],
+                ],
+              ),
             ),
           );
         }

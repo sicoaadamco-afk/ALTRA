@@ -28,7 +28,7 @@ ALTRA is an educational fitness app, not a medical device, and does not replace 
 
 ## Data and sign-in
 
-Everything is saved in the browser (local storage) and works offline after the first load. Optional email sign-in (Supabase magic link) syncs between devices using the same `docs` table as 30 Before 30, with collections named `altra.*`. With "Sync health details" off, readiness and symptom details never leave the device. See [docs/SUPABASE.md](docs/SUPABASE.md).
+Everything is saved in the browser (local storage) and works offline after the first load. Optional email and password sign-in (Supabase, same account as 30 Before 30) syncs between devices using the same `docs` table as 30 Before 30, with collections named `altra/*`. With "Sync health details" off, readiness and symptom details never leave the device. See [docs/SUPABASE.md](docs/SUPABASE.md).
 
 ## Develop
 

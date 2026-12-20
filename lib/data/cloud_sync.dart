@@ -9,7 +9,7 @@ import 'local_store.dart';
 ///
 /// Uses the same Supabase `docs` table as 30 Before 30 (row level security
 /// keeps every person to their own rows); ALTRA's rows use collection
-/// names starting with `altra.`. Switched on by building with
+/// names starting with `altra/` (30 Before 30 uses `t30/`). Switched on by building with
 /// `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_KEY=...`.
 /// Without them the app works fully on this device only.
 class CloudSync {
@@ -20,7 +20,7 @@ class CloudSync {
   static bool get configured => url.isNotEmpty && key.isNotEmpty;
 
   static const _table = 'docs';
-  static const _prefix = 'altra.';
+  static const _prefix = 'altra/';
   static const _healthFields = ['mode', 'energyAfter', 'discomfort', 'symptoms'];
 
   final LocalStore store;
@@ -58,10 +58,21 @@ class CloudSync {
     }
   }
 
-  Future<void> sendSignIn(String address) => _client.auth.signInWithOtp(
-    email: address.trim(),
-    emailRedirectTo: kIsWeb ? Uri.base.replace(fragment: '', query: '').toString() : null,
-  );
+  /// Email + password sign-in. Magic links break when opened inside a mail
+  /// app's built-in browser, so they are not used.
+  Future<void> signIn(String address, String password) =>
+      _client.auth.signInWithPassword(email: address.trim(), password: password);
+
+  /// Creates an account. Returns true when the person is signed in straight
+  /// away, false when Supabase first asks them to confirm their email.
+  Future<bool> signUp(String address, String password) async {
+    final r = await _client.auth.signUp(
+      email: address.trim(),
+      password: password,
+      emailRedirectTo: kIsWeb ? Uri.base.replace(fragment: '', query: '').toString() : null,
+    );
+    return r.session != null;
+  }
 
   Future<void> signOut() async {
     stop();
@@ -69,6 +80,13 @@ class CloudSync {
   }
 
   Future<void> start() async {
+    // Data on this device belongs to the account it last synced with. When a
+    // different account signs in, start from that account's cloud copy.
+    final uid = _userId;
+    if (uid == null) return;
+    final owner = store.syncOwner;
+    if (owner != null && owner != uid) await store.wipeLocal();
+    await store.setSyncOwner(uid);
     store.onLocalWrite = (c, id) {
       _dirty.add((c, id));
       _push?.cancel();

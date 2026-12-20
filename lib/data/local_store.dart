@@ -153,4 +153,18 @@ class LocalStore {
       }
     }
   }
+
+  /// Removes everything from this device without leaving deletion markers,
+  /// so a different account's cloud copy can load cleanly.
+  Future<void> wipeLocal() async {
+    for (final c in collections) {
+      _data[c] = {};
+      await _save(c);
+    }
+  }
+
+  /// The account this device's data was last synced with.
+  String? get syncOwner => _prefs.getString('${_prefix}syncOwner');
+  Future<void> setSyncOwner(String? id) =>
+      id == null ? _prefs.remove('${_prefix}syncOwner') : _prefs.setString('${_prefix}syncOwner', id);
 }

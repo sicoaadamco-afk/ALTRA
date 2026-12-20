@@ -161,7 +161,11 @@ class _RoutinePlayerState extends State<RoutinePlayer> {
   @override
   void initState() {
     super.initState();
-    if (widget.autoStart && widget.items.isNotEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _begin() : null);
+    if (widget.autoStart && widget.items.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _begin();
+      });
+    }
   }
 
   @override
